@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Awareness — CyberShield</title>
+
+<style>
+/* ============================================
+   Cyber Security Awareness — Complete Stylesheet
+   Theme: Dark #0b1f3a + Neon Cyan #00e5ff
+   Pure HTML + CSS — No JavaScript
+   ============================================ */
+
+/* --- CSS Variables --- */
+:root {
+  --bg: #0b1f3a;
+  --bg2: #0d2240;
+  --card-bg: rgba(0, 229, 255, 0.04);
+  --card-hover: rgba(0, 229, 255, 0.10);
+  --cyan: #00e5ff;
+  --cyan2: #00b8d4;
+  --glow: rgba(0, 229, 255, 0.5);
+  --glow2: rgba(0, 229, 255, 0.9);
+  --txt: #e0f7fa;
+  --txt2: #b0bec5;
+  --txt3: #78909c;
+  --border: rgba(0, 229, 255, 0.25);
+  --border-h: rgba(0, 229, 255, 0.65);
+  --red: #ff1744;
+  --orange: #ff9100;
+  --yellow: #ffea00;
+  --green: #00e676;
+  --rad: 12px;
+  --rad-sm: 8px;
+  --tr: 0.3s ease;
+  --tr2: 0.5s ease;
+}
+
+/* --- Reset --- */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth;font-size:16px}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* --- Background Grid --- */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;z-index:0;
+  background:
+    linear-gradient(rgba(0,229,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+/* --- Navbar --- */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(11,31,58,0.94);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 4px 30px rgba(0,229,255,0.08);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  height:70px;
+}
+
+/* Logo */
+.logo{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;color:var(--cyan);
+  font-size:1.35rem;font-weight:700;letter-spacing:1px;
+  text-shadow:0 0 18px var(--glow),0 0 36px var(--glow);
+  transition:all var(--tr);z-index:1002;
+}
+.logo:hover{text-shadow:0 0 28px var(--glow2),0 0 56px var(--glow2);transform:scale(1.03)}
+.logo-icon{font-size:1.7rem}
+
+/* --- CSS-Only Hamburger Menu --- */
+#menu-toggle{display:none}
+.hamburger{
+  display:none;flex-direction:column;gap:6px;
+  cursor:pointer;z-index:1002;padding:4px;
+}
+.hamburger span{
+  display:block;width:28px;height:2.5px;
+  background:var(--cyan);border-radius:3px;
+  box-shadow:0 0 8px var(--glow);
+  transition:all var(--tr);
+}
+
+/* Nav Links */
+.nav-links{
+  display:flex;list-style:none;gap:4px;align-items:center;
+}
+.nav-links a{
+  text-decoration:none;color:var(--txt2);
+  font-size:0.93rem;font-weight:500;
+  padding:8px 16px;border-radius:25px;
+  transition:all var(--tr);white-space:nowrap;
+  display:block;
+}
+.nav-links a:hover,.nav-links a:target{
+  color:var(--cyan);
+  text-shadow:0 0 14px var(--glow);
+  background:rgba(0,229,255,0.07);
+}
+.nav-links a.nav-active{
+  color:var(--cyan);
+  text-shadow:0 0 14px var(--glow);
+  background:rgba(0,229,255,0.07);
+  border:1px solid var(--border);
+  box-shadow:0 0 14px rgba(0,229,255,0.15),inset 0 0 14px rgba(0,229,255,0.04);
+}
+
+/* --- Section Base --- */
+.section{
+  position:relative;z-index:1;
+  padding:80px 20px;
+}
+.section-alt{
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,229,255,0.03) 0%,transparent 70%);
+}
+.container{max-width:1150px;margin:0 auto}
+
+/* --- Section Header --- */
+.sec-hdr{text-align:center;margin-bottom:55px}
+.sec-hdr h2{
+  font-size:2.2rem;font-weight:800;color:var(--cyan);
+  text-shadow:0 0 22px var(--glow),0 0 44px var(--glow);
+  margin-bottom:12px;letter-spacing:1px;
+}
+.sec-hdr p{color:var(--txt2);font-size:1.02rem;max-width:580px;margin:0 auto}
+.sec-div{
+  width:70px;height:3px;background:var(--cyan);
+  margin:14px auto;border-radius:2px;
+  box-shadow:0 0 14px var(--glow),0 0 28px var(--glow);
+}
+
+/* --- Cards Grid --- */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:26px;
+}
+
+/* --- Card --- */
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--rad);
+  padding:30px 26px;
+  transition:all var(--tr);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle at 50% 0%,rgba(0,229,255,0.07) 0%,transparent 70%);
+  opacity:0;transition:opacity var(--tr);
+}
+.card:hover::before{opacity:1}
+.card:hover{
+  transform:translateY(-7px);
+  border-color:var(--border-h);
+  box-shadow:
+    0 0 28px rgba(0,229,255,0.18),
+    0 10px 36px rgba(0,0,0,0.3),
+    inset 0 0 28px rgba(0,229,255,0.04);
+  background:var(--card-hover);
+}
+.card-icon{
+  font-size:2.6rem;margin-bottom:16px;display:block;
+  filter:drop-shadow(0 0 10px var(--glow));
+  transition:all var(--tr);
+}
+.card:hover .card-icon{
+  transform:scale(1.08);
+  filter:drop-shadow(0 0 18px var(--glow2));
+}
+.card h3{
+  font-size:1.25rem;font-weight:700;color:var(--cyan);
+  margin-bottom:10px;
+  text-shadow:0 0 10px rgba(0,229,255,0.35);
+}
+.card p{color:var(--txt2);font-size:0.93rem;line-height:1.65}
+
+/* --- Buttons --- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 30px;font-size:0.95rem;font-weight:600;
+  border-radius:30px;text-decoration:none;cursor:pointer;
+  transition:all var(--tr);font-family:inherit;
+  letter-spacing:0.5px;
+}
+.btn-primary{
+  background:transparent;color:var(--cyan);
+  border:2px solid var(--border);
+  box-shadow:0 0 18px rgba(0,229,255,0.18),inset 0 0 18px rgba(0,229,255,0.04);
+  text-shadow:0 0 10px var(--glow);
+}
+.btn-primary:hover{
+  background:rgba(0,229,255,0.1);
+  border-color:var(--border-h);
+  box-shadow:0 0 32px rgba(0,229,255,0.35),inset 0 0 32px rgba(0,229,255,0.08);
+  transform:translateY(-3px);
+}
+.btn-secondary{
+  background:rgba(0,229,255,0.08);color:var(--cyan);
+  border:1px solid var(--border);
+  box-shadow:0 0 10px rgba(0,229,255,0.08);
+}
+.btn-secondary:hover{
+  background:rgba(0,229,255,0.16);
+  border-color:var(--border-h);
+  box-shadow:0 0 22px rgba(0,229,255,0.25);
+  transform:translateY(-3px);
+}
+.btn-sm{
+  padding:10px 22px;font-size:0.85rem;
+  display:inline-flex;margin-top:16px;
+}
+.btn-group{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+}
+
+/* --- Severity Badge --- */
+.sev{
+  display:inline-block;padding:4px 13px;border-radius:20px;
+  font-size:0.78rem;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;margin-top:12px;
+}
+.sev-crit{background:rgba(255,23,68,0.14);color:var(--red);border:1px solid rgba(255,23,68,0.4);box-shadow:0 0 14px rgba(255,23,68,0.25)}
+.sev-high{background:rgba(255,145,0,0.14);color:var(--orange);border:1px solid rgba(255,145,0,0.4);box-shadow:0 0 14px rgba(255,145,0,0.25)}
+.sev-med{background:rgba(255,234,0,0.11);color:var(--yellow);border:1px solid rgba(255,234,0,0.4);box-shadow:0 0 14px rgba(255,234,0,0.25)}
+.sev-low{background:rgba(0,230,118,0.11);color:var(--green);border:1px solid rgba(0,230,118,0.4);box-shadow:0 0 14px rgba(0,230,118,0.25)}
+
+/* --- Protection Tip --- */
+.tip{
+  margin-top:14px;padding:13px 16px;
+  background:rgba(0,230,118,0.05);
+  border-left:3px solid var(--green);
+  border-radius:0 var(--rad-sm) var(--rad-sm) 0;
+  font-size:0.85rem;color:var(--green);
+  transition:all var(--tr);
+}
+.card:hover .tip{background:rgba(0,230,118,0.09);box-shadow:0 0 14px rgba(0,230,118,0.12)}
+
+/* --- Hero --- */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:120px 20px 70px;
+  overflow:hidden;z-index:1;
+}
+.hero::before{
+  content:'';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:550px;height:550px;
+  background:radial-gradient(circle,rgba(0,229,255,0.07) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;max-width:780px}
+.hero-badge{
+  display:inline-block;padding:6px 20px;
+  border:1px solid var(--border);border-radius:25px;
+  color:var(--cyan);font-size:0.82rem;
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:22px;
+  box-shadow:0 0 18px rgba(0,229,255,0.14);
+}
+.hero h1{
+  font-size:3rem;font-weight:800;color:var(--cyan);
+  text-shadow:0 0 28px var(--glow),0 0 56px var(--glow),0 0 84px rgba(0,229,255,0.25);
+  margin-bottom:18px;line-height:1.2;
+}
+.hero .hero-sub{
+  font-size:1.12rem;color:var(--txt2);
+  margin-bottom:34px;max-width:580px;
+  margin-left:auto;margin-right:auto;
+}
+
+/* --- Stats --- */
+.stats{
+  display:flex;justify-content:center;gap:44px;
+  flex-wrap:wrap;margin-top:44px;
+}
+.stat-item{text-align:center}
+.stat-num{
+  font-size:2.6rem;font-weight:800;color:var(--cyan);
+  text-shadow:0 0 18px var(--glow),0 0 36px var(--glow);
+}
+.stat-lbl{color:var(--txt3);font-size:0.88rem;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* --- Page Hero (for sub-sections) --- */
+.page-hero{
+  position:relative;z-index:1;
+  padding:140px 20px 55px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,229,255,0.05) 0%,transparent 60%);
+}
+.page-hero h1{
+  font-size:2.6rem;font-weight:800;color:var(--cyan);
+  text-shadow:0 0 26px var(--glow),0 0 52px var(--glow);
+  margin-bottom:10px;
+}
+.page-hero p{color:var(--txt2);font-size:1.06rem;max-width:580px;margin:0 auto}
+
+/* --- CTA --- */
+.cta{
+  position:relative;z-index:1;text-align:center;
+  padding:70px 20px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,229,255,0.04) 0%,transparent 70%);
+}
+.cta h2{font-size:1.9rem;color:var(--cyan);text-shadow:0 0 18px var(--glow);margin-bottom:14px}
+.cta p{color:var(--txt2);margin-bottom:26px;max-width:480px;margin-left:auto;margin-right:auto}
+
+/* --- Footer --- */
+.footer{
+  position:relative;z-index:1;
+  background:rgba(11,31,58,0.6);
+  border-top:1px solid var(--border);
+  padding:28px 20px;text-align:center;
+}
+.footer p{color:var(--txt3);font-size:0.88rem}
+.footer .cyan{color:var(--cyan);text-shadow:0 0 8px var(--glow)}
+
+/* --- Resources List --- */
+.res-list{display:flex;flex-direction:column;gap:16px}
+.res-card{
+  display:flex;align-items:center;gap:18px;
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--rad);
+  padding:22px 26px;
+  text-decoration:none;
+  transition:all var(--tr);
+  position:relative;overflow:hidden;
+}
+.res-card::after{
+  content:'→';
+  position:absolute;right:24px;
+  font-size:1.3rem;color:var(--cyan);
+  opacity:0;transform:translateX(-10px);
+  transition:all var(--tr);
+}
+.res-card:hover{
+  transform:translateY(-5px) translateX(3px);
+  border-color:var(--border-h);
+  box-shadow:0 0 26px rgba(0,229,255,0.22),0 8px 28px rgba(0,0,0,0.28);
+  background:var(--card-hover);
+}
+.res-card:hover::after{opacity:1;transform:translateX(0)}
+.res-icon{
+  font-size:2.3rem;flex-shrink:0;
+  filter:drop-shadow(0 0 9px var(--glow));
+  transition:all var(--tr);
+}
+.res-card:hover .res-icon{
+  filter:drop-shadow(0 0 18px var(--glow2));
+  transform:scale(1.08);
+}
+.res-info h3{color:var(--cyan);font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.res-info p{color:var(--txt3);font-size:0.86rem}
+.res-tag{
+  display:inline-block;padding:2px 10px;
+  border:1px solid var(--border);border-radius:12px;
+  font-size:0.7rem;color:var(--cyan);margin-top:5px;margin-right:4px;
+}
+
+/* --- Disclaimer Card --- */
+.disc-card{
+  text-align:center;
+  border:1px solid rgba(255,145,0,0.3) !important;
+  max-width:700px;margin:0 auto;
+}
+.disc-card h3{color:var(--orange) !important}
+
+/* --- Back to Top --- */
+.back-top{
+  display:flex;align-items:center;justify-content:center;
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(0,229,255,0.08);
+  border:2px solid var(--border);
+  color:var(--cyan);font-size:1.3rem;
+  text-decoration:none;
+  transition:all var(--tr);
+  box-shadow:0 0 14px rgba(0,229,255,0.15);
+}
+.back-top:hover{
+  background:rgba(0,229,255,0.18);
+  border-color:var(--border-h);
+  box-shadow:0 0 28px rgba(0,229,255,0.35);
+  transform:translateY(-4px);
+}
+
+/* --- Check Card --- */
+.check-icon{font-size:2.4rem;margin-bottom:14px;display:block}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:768px){
+  /* Hamburger visible */
+  .hamburger{display:flex}
+  
+  /* Nav links slide from right */
+  .nav-links{
+    position:fixed;top:0;right:-100%;
+    width:270px;height:100vh;
+    background:rgba(11,31,58,0.98);
+    backdrop-filter:blur(30px);
+    -webkit-backdrop-filter:blur(30px);
+    flex-direction:column;
+    padding:100px 28px 36px;
+    gap:4px;
+    transition:right var(--tr);
+    border-left:1px solid var(--border);
+    box-shadow:-10px 0 36px rgba(0,0,0,0.5);
+  }
+  
+  /* Checkbox hack: open menu */
+  #menu-toggle:checked ~ .nav-links{right:0}
+  
+  /* Hamburger animation when checked */
+  #menu-toggle:checked ~ .hamburger span:nth-child(1){
+    transform:rotate(45deg) translate(6px,6px);
+  }
+  #menu-toggle:checked ~ .hamburger span:nth-child(2){
+    opacity:0;
+  }
+  #menu-toggle:checked ~ .hamburger span:nth-child(3){
+    transform:rotate(-45deg) translate(6px,-6px);
+  }
+  
+  .nav-links a{display:block;padding:13px 18px;font-size:1.02rem;width:100%}
+  
+  .hero h1{font-size:2.1rem}
+  .page-hero h1{font-size:1.9rem}
+  .sec-hdr h2{font-size:1.7rem}
+  .cards{grid-template-columns:1fr}
+  .btn-group{flex-direction:column;align-items:center}
+  .btn{width:100%;max-width:270px;justify-content:center}
+  .res-card{flex-direction:column;text-align:center;padding:26px 18px}
+  .res-card::after{display:none}
+  .stats{gap:22px}
+  .stat-num{font-size:1.9rem}
+}
+
+@media(max-width:480px){
+  .hero h1{font-size:1.6rem}
+  .page-hero h1{font-size:1.5rem}
+  .sec-hdr h2{font-size:1.4rem}
+  .card{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-icon">&#128737;</span> CyberShield
+    </a>
+
+    <!-- CSS-only hamburger checkbox hack -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">
+      <span></span><span></span><span></span>
+    </label>
+
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-active">Home</a></li>
+      <li><a href="#vulnerabilities">Vulnerabilities</a></li>
+      <li><a href="#threats">Threats</a></li>
+      <li><a href="#protection">Protection</a></li>
+      <li><a href="#resources">Resources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ======================================================= -->
+<!-- ===== 1. HOME SECTION ===== -->
+<!-- ======================================================= -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">&#128737; Cyber Security Awareness</span>
+    <h1>Protect Your Digital World</h1>
+    <p class="hero-sub">
+      Learn about cyber threats, vulnerabilities, and how to defend yourself
+      in the digital age. Stay informed. Stay secure. Stay ahead of attackers.
+    </p>
+    <div class="btn-group">
+      <a href="#vulnerabilities" class="btn btn-primary">&#128269; Explore Vulnerabilities</a>
+      <a href="#protection" class="btn btn-secondary">&#128737; How to Protect Yourself</a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-num">800,000+</div>
+        <div class="stat-lbl">Cyber Attacks / Year</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$6T+</div>
+        <div class="stat-lbl">In Damages</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">95%</div>
+        <div class="stat-lbl">Breaches — Human Error</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What You'll Learn -->
+<div class="section">
+  <div class="container">
+    <div class="sec-hdr">
+      <h2>&#128274; What You'll Learn</h2>
+      <div class="sec-div"></div>
+      <p>Comprehensive cybersecurity knowledge to keep you safe online</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">&#128027;</span>
+        <h3>Security Vulnerabilities</h3>
+        <p>Understand the most common security flaws — SQL Injection, XSS, CSRF, Buffer Overflow. Learn how attackers exploit weaknesses and how to patch them.</p>
+        <a href="#vulnerabilities" class="btn btn-secondary btn-sm">Learn More &#8594;</a>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#9888;&#65039;</span>
+        <h3>Cyber Threats</h3>
+        <p>Discover modern cyber threats — Ransomware, Malware, Phishing, DDoS. Know your enemy to better defend against them.</p>
+        <a href="#threats" class="btn btn-secondary btn-sm">Learn More &#8594;</a>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#128737;</span>
+        <h3>Protection Methods</h3>
+        <p>Master essential defense: strong passwords, 2FA, VPNs, firewalls, and safe browsing practices for total digital security.</p>
+        <a href="#protection" class="btn btn-secondary btn-sm">Learn More &#8594;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Why It Matters -->
+<div class="section section-alt">
+  <div class="container">
+    <div class="sec-hdr">
+      <h2>&#127760; Why Cybersecurity Matters</h2>
+      <div class="sec-div"></div>
+      <p>In today's connected world, cybersecurity is everyone's responsibility</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">&#127974;</span>
+        <h3>Financial Protection</h3>
+        <p>Cybercrime costs the global economy over $6 trillion annually. Protect your bank accounts, credit cards, and financial assets from digital thieves.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#128274;</span>
+        <h3>Identity Safety</h3>
+        <p>Your personal data is priceless. Prevent identity theft by learning how hackers steal personal information and how to safeguard yours.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#127968;</span>
+        <h3>Smart Home Security</h3>
+        <p>IoT devices are everywhere. Learn to secure your smart home devices from being hijacked by botnets and used in cyber attacks.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ======================================================= -->
+<!-- ===== 2. VULNERABILITIES SECTION ===== -->
+<!-- ======================================================= -->
+<section id="vulnerabilities">
+  <div class="page-hero">
+    <h1>&#128027; Security Vulnerabilities</h1>
+    <p>Understanding the most critical security weaknesses that attackers exploit — and how to fix them.</p>
+    <div class="sec-div"></div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="cards">
+
+        <!-- SQL Injection -->
+        <div class="card">
+          <span class="card-icon">&#128137;</span>
+          <h3>SQL Injection (SQLi)</h3>
+          <p>Attackers inject malicious SQL code into application queries to manipulate databases, steal data, or gain unauthorized access when user input is not sanitized before database queries.</p>
+          <span class="sev sev-crit">&#128308; Critical</span>
+          <div class="tip">&#128737; <strong>Protection:</strong> Use parameterized queries, prepared statements, and input validation. Never concatenate user input into SQL strings.</div>
+        </div>
+
+        <!-- XSS -->
+        <div class="card">
+          <span class="card-icon">&#128220;</span>
+          <h3>Cross-Site Scripting (XSS)</h3>
+          <p>Malicious scripts injected into trusted websites execute in victims' browsers. This can steal cookies, session tokens, or deface sites. Stored, reflected, and DOM-based XSS are the three main types.</p>
+          <span class="sev sev-high">&#128992; High</span>
+          <div class="tip">&#128737; <strong>Protection:</strong> Escape output, use Content Security Policy (CSP), validate and sanitize all user inputs, and use HttpOnly cookies.</div>
+        </div>
+
+        <!-- CSRF -->
+        <div class="card">
+          <span class="card-icon">&#128260;</span>
+          <h3>Cross-Site Request Forgery (CSRF)</h3>
+          <p>Attackers trick authenticated users into performing unwanted actions on web applications where they're logged in — leading to unauthorized fund transfers, password changes, or data modification.</p>
+          <span class="sev sev-high">&#128992; High</span>
+          <div class="tip">&#128737; <strong>Protection:</strong> Use anti-CSRF tokens, SameSite cookie attribute, and require re-authentication for sensitive actions.</div>
+        </div>
+
+        <!-- RCE -->
+        <div class="card">
+          <span class="card-icon">&#128187;</span>
+          <h3>Remote Code Execution (RCE)</h3>
+          <p>The most dangerous vulnerability — attackers execute arbitrary code on a remote server. This leads to full system compromise, data theft, and using the server for further internal network attacks.</p>
+          <span class="sev sev-crit">&#128308; Critical</span>
+          <div class="tip">&#128737; <strong>Protection:</strong> Never pass user input to system commands. Use allowlists, sandbox execution, and keep all software patched.</div>
+        </div>
+
+        <!-- Buffer Overflow -->
+        <div class="card">
+          <span class="card-icon">&#128230;</span>
+          <h3>Buffer Overflow</h3>
+          <p>Programs write data beyond allocated buffer boundaries, overwriting adjacent memory. Attackers exploit this to crash systems, execute arbitrary code, or escalate privileges. Common in C/C++ without bounds checking.</p>
+          <span class="sev sev-crit">&#128308; Critical</span>
+          <div class="tip">&#128737; <strong>Protection:</strong> Use memory-safe languages, enable stack canaries, ASLR, DEP/NX, and perform rigorous bounds checking.</div>
+        </div>
+
+        <!-- Directory Traversal -->
+        <div class="card">
+          <span class="card-icon">&#128194;</span>
+          <h3>Directory Traversal</h3>
+          <p>Attackers manipulate file paths using "../" to access files outside the intended web root. This exposes configuration files, password databases, and source code.</p>
+          <span class="sev sev-med">&#128993; Medium</span>
+          <div class="tip">&#128737; <strong>Protection:</strong> Validate and sanitize file paths, use chroot jails, avoid user-controlled input in file operations, and use allowlists.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================= -->
+<!-- ===== 3. THREATS SECTION ===== -->
+<!-- ======================================================= -->
+<section id="threats">
+  <div class="page-hero">
+    <h1>&#9888;&#65039; Cyber Threats</h1>
+    <p>Know the enemy. Understanding modern cyber threats is the first step toward effective defense.</p>
+    <div class="sec-div"></div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="cards">
+
+        <!-- Malware -->
+        <div class="card">
+          <span class="card-icon">&#129440;</span>
+          <h3>Malware</h3>
+          <p>Malicious software designed to harm or exploit computers and networks. Includes viruses, worms, trojans, and spyware. Malware can steal data, encrypt files, or give attackers remote control over infected systems.</p>
+          <span class="sev sev-crit">&#128308; Critical Threat</span>
+          <div class="tip">&#128737; <strong>Defense:</strong> Use reputable antivirus, avoid suspicious downloads, keep systems updated, and never open unknown email attachments.</div>
+        </div>
+
+        <!-- Ransomware -->
+        <div class="card">
+          <span class="card-icon">&#128274;</span>
+          <h3>Ransomware</h3>
+          <p>Devastating malware that encrypts victims' files and demands ransom for decryption. Modern ransomware also exfiltrates data and threatens to leak it. Hospitals, schools, and critical infrastructure are prime targets.</p>
+          <span class="sev sev-crit">&#128308; Critical Threat</span>
+          <div class="tip">&#128737; <strong>Defense:</strong> Maintain regular offline backups, use email filtering, segment networks, and implement application allowlisting.</div>
+        </div>
+
+        <!-- Phishing -->
+        <div class="card">
+          <span class="card-icon">&#127907;</span>
+          <h3>Phishing</h3>
+          <p>Social engineering attacks that trick users into revealing sensitive information through deceptive emails, messages, or websites. Spear phishing targets specific individuals with personalized lures for higher success rates.</p>
+          <span class="sev sev-high">&#128992; High Threat</span>
+          <div class="tip">&#128737; <strong>Defense:</strong> Verify sender identities, hover over links before clicking, enable SPF/DKIM/DMARC email filters, and conduct security awareness training.</div>
+        </div>
+
+        <!-- Spyware -->
+        <div class="card">
+          <span class="card-icon">&#128065;</span>
+          <h3>Spyware</h3>
+          <p>Software that secretly monitors and collects user information without consent. Keyloggers record every keystroke, while other spyware captures screenshots, browser history, and personal files to transmit to attackers.</p>
+          <span class="sev sev-high">&#128992; High Threat</span>
+          <div class="tip">&#128737; <strong>Defense:</strong> Use anti-spyware tools, regularly scan for malware, avoid free untrusted software, and monitor outbound network traffic.</div>
+        </div>
+
+        <!-- DDoS -->
+        <div class="card">
+          <span class="card-icon">&#127754;</span>
+          <h3>DDoS Attacks</h3>
+          <p>Distributed Denial of Service attacks flood servers with massive traffic from compromised botnets, overwhelming resources and making services unavailable. Attacks range from 10 Gbps to over 2 Tbps.</p>
+          <span class="sev sev-high">&#128992; High Threat</span>
+          <div class="tip">&#128737; <strong>Defense:</strong> Use DDoS mitigation services (Cloudflare, Akamai), implement rate limiting, deploy load balancers, and maintain over-provisioned bandwidth.</div>
+        </div>
+
+        <!-- Social Engineering -->
+        <div class="card">
+          <span class="card-icon">&#127917;</span>
+          <h3>Social Engineering</h3>
+          <p>Psychological manipulation that tricks people into breaking security procedures. Tactics include pretexting, baiting, tailgating, and impersonation. Humans are often the weakest link in security.</p>
+          <span class="sev sev-med">&#128993; Medium Threat</span>
+          <div class="tip">&#128737; <strong>Defense:</strong> Conduct regular security training, establish verification protocols, implement principle of least privilege, and create a security-aware culture.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================= -->
+<!-- ===== 4. PROTECTION SECTION ===== -->
+<!-- ======================================================= -->
+<section id="protection">
+  <div class="page-hero">
+    <h1>&#128737; How to Protect Yourself</h1>
+    <p>Essential cybersecurity habits and tools to keep your digital life safe from attackers.</p>
+    <div class="sec-div"></div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="cards">
+
+        <!-- Strong Passwords -->
+        <div class="card">
+          <span class="card-icon">&#128273;</span>
+          <h3>Strong Passwords</h3>
+          <p>Use unique, complex passwords for every account — at least 16 characters mixing uppercase, lowercase, numbers, and symbols. Never reuse passwords. A password manager makes this effortless.</p>
+          <div class="tip">&#9989; <strong>Tip:</strong> Use passphrases like "Purple-Elephant-Dances-At-Dawn!99" — easy to remember, hard to crack. Try Bitwarden or 1Password.</div>
+        </div>
+
+        <!-- 2FA -->
+        <div class="card">
+          <span class="card-icon">&#128241;</span>
+          <h3>Two-Factor Authentication (2FA)</h3>
+          <p>Add a second layer beyond your password. Even if attackers steal your password, they cannot access your account without the second factor — a time-based code from your phone or a hardware key like YubiKey.</p>
+          <div class="tip">&#9989; <strong>Tip:</strong> Use authenticator apps instead of SMS. Hardware keys (YubiKey, Titan) provide the strongest phishing protection.</div>
+        </div>
+
+        <!-- VPN -->
+        <div class="card">
+          <span class="card-icon">&#128274;</span>
+          <h3>VPN (Virtual Private Network)</h3>
+          <p>Encrypt your internet traffic and hide your IP address. Essential when using public WiFi at cafes, airports, and hotels. A VPN creates a secure tunnel preventing MITM attacks.</p>
+          <div class="tip">&#9989; <strong>Tip:</strong> Choose a no-logs VPN provider. Avoid free VPNs — they often sell your data. Look for WireGuard protocol support.</div>
+        </div>
+
+        <!-- Firewall -->
+        <div class="card">
+          <span class="card-icon">&#129521;</span>
+          <h3>Firewall Protection</h3>
+          <p>Firewalls monitor and control incoming and outgoing network traffic based on security rules. They act as a barrier between your trusted network and untrusted external networks, blocking unauthorized access.</p>
+          <div class="tip">&#9989; <strong>Tip:</strong> Enable both your OS firewall (Windows Defender, iptables) and router firewall. Configure application-based rules for granular control.</div>
+        </div>
+
+        <!-- Antivirus -->
+        <div class="card">
+          <span class="card-icon">&#128737;</span>
+          <h3>Antivirus & Anti-Malware</h3>
+          <p>Modern antivirus uses behavioral analysis and machine learning to detect and block threats in real-time — protecting against viruses, ransomware, trojans, and zero-day exploits before they execute.</p>
+          <div class="tip">&#9989; <strong>Tip:</strong> Windows Defender is sufficient for most users. For advanced protection, consider Bitdefender or Malwarebytes Premium.</div>
+        </div>
+
+        <!-- Software Updates -->
+        <div class="card">
+          <span class="card-icon">&#128260;</span>
+          <h3>Software Updates</h3>
+          <p>Keep your OS, browsers, and all apps updated. Security patches fix known vulnerabilities that attackers actively exploit. Delaying updates leaves you exposed to publicly known attacks.</p>
+          <div class="tip">&#9989; <strong>Tip:</strong> Enable automatic updates. Set a monthly reminder to check for updates on all devices, including IoT and router firmware.</div>
+        </div>
+
+        <!-- Email Safety -->
+        <div class="card">
+          <span class="card-icon">&#128231;</span>
+          <h3>Email Safety</h3>
+          <p>Email is the #1 attack vector. Never open attachments or click links from unknown senders. Verify unexpected requests through a separate channel. Look for urgency, misspellings, and mismatched URLs.</p>
+          <div class="tip">&#9989; <strong>Tip:</strong> Hover over links to see the real URL. Check the sender's domain carefully. Use email aliases for different services.</div>
+        </div>
+
+        <!-- WiFi Protection -->
+        <div class="card">
+          <span class="card-icon">&#128246;</span>
+          <h3>WiFi Protection</h3>
+          <p>Secure your WiFi with WPA3 encryption, change default router passwords, and create a separate guest network. Public WiFi without a VPN is dangerous — anyone can sniff your traffic.</p>
+          <div class="tip">&#9989; <strong>Tip:</strong> Use WPA3 (or WPA2-AES minimum), change router admin credentials, disable WPS, and regularly review connected devices.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Checklist -->
+  <div class="section section-alt">
+    <div class="container">
+      <div class="sec-hdr">
+        <h2>&#9989; Quick Security Checklist</h2>
+        <div class="sec-div"></div>
+        <p>Run through this checklist to dramatically improve your security posture</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon check-icon">1&#65039;&#8419;</span>
+          <h3>Use a Password Manager</h3>
+          <p>Generate and store unique strong passwords for every account automatically.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon check-icon">2&#65039;&#8419;</span>
+          <h3>Enable 2FA Everywhere</h3>
+          <p>Turn on two-factor authentication on all accounts — especially email and banking.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon check-icon">3&#65039;&#8419;</span>
+          <h3>Keep Everything Updated</h3>
+          <p>Set all devices and apps to auto-update. Patch promptly when notified of critical security fixes.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon check-icon">4&#65039;&#8419;</span>
+          <h3>Back Up Your Data</h3>
+          <p>Follow the 3-2-1 rule: 3 copies, 2 different media types, 1 offsite. Test backups regularly.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon check-icon">5&#65039;&#8419;</span>
+          <h3>Think Before You Click</h3>
+          <p>Pause and verify before opening links or attachments. When in doubt, don't click.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon check-icon">6&#65039;&#8419;</span>
+          <h3>Use a VPN on Public WiFi</h3>
+          <p>Never access sensitive accounts on public networks without a trusted VPN connection.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================= -->
+<!-- ===== 5. RESOURCES SECTION ===== -->
+<!-- ======================================================= -->
+<section id="resources">
+  <div class="page-hero">
+    <h1>&#128218; Learning Resources</h1>
+    <p>Top platforms, tools, and communities to learn cybersecurity — from beginner to advanced.</p>
+    <div class="sec-div"></div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="container">
+      <div class="res-list">
+
+        <!-- OWASP -->
+        <a href="https://owasp.org" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#128214;</span>
+          <div class="res-info">
+            <h3>OWASP — Open Web Application Security Project</h3>
+            <p>The definitive source for web application security. Home of the OWASP Top 10, ASVS, and Testing Guide.</p>
+            <span class="res-tag">&#127760; Web Security</span>
+            <span class="res-tag">&#128218; Documentation</span>
+          </div>
+        </a>
+
+        <!-- Kali Linux -->
+        <a href="https://www.kali.org" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#128009;</span>
+          <div class="res-info">
+            <h3>Kali Linux — Penetration Testing Distribution</h3>
+            <p>The industry-standard Linux distribution for penetration testing, ethical hacking, and security research. Pre-loaded with 600+ tools.</p>
+            <span class="res-tag">&#128187; OS</span>
+            <span class="res-tag">&#128295; Tools</span>
+          </div>
+        </a>
+
+        <!-- TryHackMe -->
+        <a href="https://tryhackme.com" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#127919;</span>
+          <div class="res-info">
+            <h3>TryHackMe — Hands-On Cybersecurity Training</h3>
+            <p>Beginner-friendly platform with guided, interactive labs. Learn through gamified rooms covering Linux basics to advanced penetration testing.</p>
+            <span class="res-tag">&#127891; Training</span>
+            <span class="res-tag">&#129514; Labs</span>
+          </div>
+        </a>
+
+        <!-- Hack The Box -->
+        <a href="https://www.hackthebox.com" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#128230;</span>
+          <div class="res-info">
+            <h3>Hack The Box — Advanced Penetration Testing Labs</h3>
+            <p>Challenge-based platform for offensive security. Hack into virtual machines, solve CTF challenges, and compete on global leaderboards.</p>
+            <span class="res-tag">&#127891; Training</span>
+            <span class="res-tag">&#127942; CTF</span>
+          </div>
+        </a>
+
+        <!-- Cisco Security -->
+        <a href="https://www.cisco.com/site/us/en/learn/topics/security/index.html" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#128311;</span>
+          <div class="res-info">
+            <h3>Cisco Security — Enterprise Security Learning</h3>
+            <p>Comprehensive security resources from the networking giant. Covers network security, cloud security, zero trust, and CCNA Security certification.</p>
+            <span class="res-tag">&#127970; Enterprise</span>
+            <span class="res-tag">&#128220; Certification</span>
+          </div>
+        </a>
+
+        <!-- The Hacker News -->
+        <a href="https://thehackernews.com" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#128240;</span>
+          <div class="res-info">
+            <h3>The Hacker News — Cybersecurity News &amp; Analysis</h3>
+            <p>Leading cybersecurity news platform covering breaches, vulnerabilities, malware campaigns, and industry developments daily.</p>
+            <span class="res-tag">&#128240; News</span>
+            <span class="res-tag">&#128202; Analysis</span>
+          </div>
+        </a>
+
+        <!-- SANS Institute -->
+        <a href="https://www.sans.org" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#127894;</span>
+          <div class="res-info">
+            <h3>SANS Institute — Professional Cybersecurity Training</h3>
+            <p>World-renowned cybersecurity training and GIAC certification provider. Courses in incident response, forensics, pen testing, and security management.</p>
+            <span class="res-tag">&#127891; Professional</span>
+            <span class="res-tag">&#128220; GIAC</span>
+          </div>
+        </a>
+
+        <!-- Cybrary -->
+        <a href="https://www.cybrary.it" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#128250;</span>
+          <div class="res-info">
+            <h3>Cybrary — Free Cybersecurity Video Courses</h3>
+            <p>On-demand cybersecurity video training. Covers CompTIA Security+, CISSP, ethical hacking, cloud security, and more. Many courses free with registration.</p>
+            <span class="res-tag">&#127916; Video</span>
+            <span class="res-tag">&#128220; Cert Prep</span>
+          </div>
+        </a>
+
+        <!-- NIST -->
+        <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener" class="res-card">
+          <span class="res-icon">&#127963;</span>
+          <div class="res-info">
+            <h3>NIST Cybersecurity Framework</h3>
+            <p>The U.S. National Institute of Standards and Technology's comprehensive framework for managing cybersecurity risk — the global gold standard.</p>
+            <span class="res-tag">&#127963; Government</span>
+            <span class="res-tag">&#128203; Framework</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Disclaimer -->
+      <div style="margin-top:32px">
+        <div class="card disc-card">
+          <span class="card-icon">&#9888;&#65039;</span>
+          <h3>Important Disclaimer</h3>
+          <p>These resources are for <strong>educational and defensive purposes only</strong>. Always practice ethical hacking only on systems you own or have explicit permission to test. Unauthorized access to computer systems is illegal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== CTA ===== -->
+<div id="cta" class="cta">
+  <h2>Ready to Become Cyber-Aware?</h2>
+  <p>Start exploring our comprehensive guides on threats, vulnerabilities, and protection strategies.</p>
+  <div class="btn-group">
+    <a href="#resources" class="btn btn-primary">&#128218; Explore Resources</a>
+    <a href="#threats" class="btn btn-secondary">&#9888;&#65039; View Threats</a>
+  </div>
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p>&copy; 2026 <span class="cyan">CyberShield</span> — Cyber Security Awareness. All rights reserved.</p>
+</footer>
+
+<!-- Back to Top -->
+<a href="#home" class="back-top" title="Back to Top">&uarr;</a>
+
+</body>
+</html>
